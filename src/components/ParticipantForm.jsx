@@ -18,7 +18,7 @@ export default function ParticipantForm({
 }) {
   const canGenerateEmail =
     participant.fullName.trim().length >= 2 &&
-    /^(?:24|25)\d{5,6}$/.test(participant.studentNumber.trim());
+    /^26\d{5,6}$/.test(participant.studentNumber.trim());
 
   return (
     <div className="rounded-lg border border-[#2A2E37] bg-[#181A1E] p-5 sm:p-6">
@@ -67,7 +67,7 @@ export default function ParticipantForm({
           label="Student Number"
           required
           error={errors.studentNumber}
-          hint="Must start with 24 or 25 (7 or 8 digits)"
+          hint="Must start with 26 (7 or 8 digits, 2026 batch)"
         >
           <input
             id={`${prefix}-studentNumber`}
@@ -78,7 +78,7 @@ export default function ParticipantForm({
             onChange={(e) =>
               onChangeField('studentNumber', e.target.value.replace(/\D/g, ''))
             }
-            placeholder="e.g. 2512213"
+            placeholder="e.g. 2612213"
             aria-invalid={Boolean(errors.studentNumber)}
             className={`${inputBaseClass(Boolean(errors.studentNumber))} font-mono`}
           />
