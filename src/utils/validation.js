@@ -17,7 +17,7 @@ export const GENDERS = ['Male', 'Female'];
 
 export const RESIDENCES = ['Hosteller', 'Day Scholar'];
 
-export const STUDENT_NUMBER_REGEX = /^(?:24|25)\d{5,6}$/;
+export const STUDENT_NUMBER_REGEX = /^26\d{5,6}$/;
 export const PHONE_REGEX = /^[6-9]\d{9}$/;
 export const NAME_REGEX = /^[A-Za-z\s]+$/;
 
@@ -57,11 +57,11 @@ export function validateStudentNumber(value) {
   if (!/^\d+$/.test(trimmed)) {
     return 'Student number must contain digits only.';
   }
-  if (!trimmed.startsWith('24') && !trimmed.startsWith('25')) {
-    return 'Student number must start with 24 or 25.';
+  if (!trimmed.startsWith('26')) {
+    return 'Student number must start with 26 (2026 batch / 1st year).';
   }
   if (!STUDENT_NUMBER_REGEX.test(trimmed)) {
-    return 'Student number must start with 24 or 25 and be 7 or 8 digits.';
+    return 'Student number must start with 26 and be 7 or 8 digits.';
   }
   return '';
 }
