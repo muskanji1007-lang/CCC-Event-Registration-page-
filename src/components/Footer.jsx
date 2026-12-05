@@ -1,5 +1,6 @@
 import React from 'react';
 import { EVENT_CONFIG } from '../config/eventConfig';
+import CccLogo from './CccLogo';
 
 export default function Footer() {
   const year = new Date().getFullYear();
@@ -11,8 +12,8 @@ export default function Footer() {
           {/* Identity */}
           <div>
             <div className="flex items-center gap-2.5">
-              <span className="flex h-7 w-7 items-center justify-center rounded border border-[#2A2E37] bg-[#181A1E] font-mono text-[11px] font-semibold text-[#B6E36A]">
-                {'</>'}
+              <span className="flex h-8 w-8 items-center justify-center rounded border border-[#2A2E37] bg-[#181A1E] text-[#F5F5F5]">
+                <CccLogo className="h-5 w-5" />
               </span>
               <span className="text-sm font-semibold text-[#F5F5F5]">
                 {EVENT_CONFIG.societyName} ({EVENT_CONFIG.societyShort})
@@ -65,7 +66,7 @@ export default function Footer() {
             &copy; {year} {EVENT_CONFIG.societyShort} — {EVENT_CONFIG.collegeShort}. All rights reserved.
           </p>
           <p className="font-mono text-[11px] text-[#6B7280]">
-            THINK // DEVELOP // DEPLOY
+            Think · Develop · Deploy
           </p>
         </div>
       </div>
