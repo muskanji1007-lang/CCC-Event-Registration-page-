@@ -278,14 +278,14 @@ export default function OtpVerification({
 
       <div className="space-y-4">
         <ParticipantOtpCard
-          label={registrationType === 'solo' ? 'Participant (Team Leader)' : 'Member 01 // Team Leader'}
+          label={registrationType === 'solo' ? 'Participant (Team Leader)' : 'Member 01 · Team Leader'}
           participant={leader}
           onVerified={onLeaderVerified}
         />
 
         {registrationType === 'team' && (
           <ParticipantOtpCard
-            label="Member 02 // Teammate"
+            label="Member 02 · Teammate"
             participant={teammate}
             onVerified={onTeammateVerified}
           />
