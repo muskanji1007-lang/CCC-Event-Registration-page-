@@ -281,7 +281,7 @@ export default function RegistrationSection() {
         <div className="flex flex-col justify-between gap-4 border-b border-[#2A2E37] pb-6 sm:flex-row sm:items-end">
           <div>
             <p className="font-mono text-xs uppercase tracking-widest text-[#B6E36A]">
-              03 // EVENT REGISTRATION
+              Event Registration
             </p>
             <h2 className="mt-2 text-2xl font-bold tracking-tight text-[#F5F5F5] sm:text-3xl">
               Complete Your Registration
@@ -333,7 +333,7 @@ export default function RegistrationSection() {
                   onChange={(e) =>
                     setLookupStudentNumber(e.target.value.replace(/\D/g, ''))
                   }
-                  placeholder="e.g. 2512213"
+                  placeholder="e.g. 2612213"
                   className={`${inputBaseClass(false)} font-mono`}
                 />
               </FormField>
@@ -494,8 +494,8 @@ export default function RegistrationSection() {
                   }
                   badgeLabel={
                     registrationType === 'solo'
-                      ? 'Solo // Team Leader'
-                      : 'Member 01 // Team Leader'
+                      ? 'Solo · Team Leader'
+                      : 'Member 01 · Team Leader'
                   }
                   participant={leader}
                   errors={formErrors.leader}
@@ -511,7 +511,7 @@ export default function RegistrationSection() {
                   <ParticipantForm
                     prefix="teammate"
                     title="Teammate Details"
-                    badgeLabel="Member 02 // Teammate"
+                    badgeLabel="Member 02 · Teammate"
                     participant={teammate}
                     errors={formErrors.teammate}
                     emailLoading={teammateEmailLoading}
