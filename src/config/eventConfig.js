@@ -10,13 +10,13 @@ export const EVENT_CONFIG = {
 
   // Replace with finalized event name when announced
   eventName: 'Event Name — TBA',
-  eventStatusBadge: 'REGISTRATIONS OPEN // UPCOMING EVENT',
+  eventStatusBadge: 'Registrations Open',
   heroHeadline: 'Something New Is Taking Shape.',
   heroDescription:
-    'An upcoming technical event curated by CCC, AKGEC. Built for students who enjoy solving real engineering problems, writing clean code, and competing alongside peers.',
+    'An upcoming technical event curated by Cloud Computing Cell (CCC), AKGEC for 1st-year students (2026 batch). Built for curious learners ready to solve practical engineering problems and collaborate with peers.',
 
   about: {
-    eyebrow: '01 // ABOUT THE EVENT',
+    eyebrow: 'About the Event',
     heading: 'Built for Curious Builders and Problem Solvers.',
     lead: 'This upcoming edition brings together AKGEC students for a focused, practical technical challenge hosted by CCC.',
     paragraphs: [
@@ -60,8 +60,8 @@ export const EVENT_CONFIG = {
     },
     {
       label: 'Eligibility',
-      value: '24 & 25 Batch',
-      note: 'Valid AKGEC student number required',
+      value: '1st Year (2026 Batch)',
+      note: 'Valid 2026-batch AKGEC student number required',
     },
     {
       label: 'Team Format',
