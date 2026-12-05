@@ -4,7 +4,7 @@
  */
 export const EVENT_CONFIG = {
   societyShort: 'CCC',
-  societyName: 'Computer Coding Club',
+  societyName: 'Cloud Computing Cell',
   collegeShort: 'AKGEC',
   collegeFull: 'Ajay Kumar Garg Engineering College, Ghaziabad',
 
