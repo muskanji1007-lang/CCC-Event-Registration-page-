@@ -1,6 +1,7 @@
 import React from 'react';
 import { CheckCircle2, Mail, RefreshCw } from 'lucide-react';
-import FormField, { inputBaseClass } from './FormField';
+import FormField from './FormField';
+import { inputBaseClass } from '../utils/formStyles';
 import LoadingButton from './LoadingButton';
 import { BRANCHES, GENDERS, RESIDENCES } from '../utils/validation';
 
