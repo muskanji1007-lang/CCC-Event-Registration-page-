@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Menu, X } from 'lucide-react';
 import { EVENT_CONFIG } from '../config/eventConfig';
+import CccLogo from './CccLogo';
 
 const NAV_LINKS = [
   { label: 'About', href: '#about' },
@@ -18,8 +19,8 @@ export default function Navbar() {
           href="#top"
           className="group flex items-center gap-3 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#B6E36A]/60"
         >
-          <span className="flex h-8 w-8 items-center justify-center rounded border border-[#2A2E37] bg-[#181A1E] font-mono text-xs font-semibold tracking-tight text-[#B6E36A] transition-colors group-hover:border-[#B6E36A]/50">
-            {'</>'}
+          <span className="flex h-9 w-9 items-center justify-center rounded border border-[#2A2E37] bg-[#181A1E] text-[#F5F5F5] transition-colors group-hover:border-[#B6E36A]/50 group-hover:text-[#B6E36A]">
+            <CccLogo className="h-6 w-6" />
           </span>
           <div className="flex items-baseline gap-2">
             <span className="text-sm font-semibold tracking-tight text-[#F5F5F5]">
