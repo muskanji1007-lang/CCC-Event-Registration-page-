@@ -8,7 +8,7 @@ export default function EventHighlights() {
         <div className="flex flex-col justify-between gap-4 border-b border-[#2A2E37] pb-6 sm:flex-row sm:items-end">
           <div>
             <p className="font-mono text-xs uppercase tracking-widest text-[#B6E36A]">
-              02 // EVENT HIGHLIGHTS &amp; INFORMATION
+              Event Highlights &amp; Information
             </p>
             <h2 className="mt-2 text-2xl font-bold tracking-tight text-[#F5F5F5] sm:text-3xl">
               Key Details at a Glance
