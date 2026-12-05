@@ -5,7 +5,8 @@ import ParticipantForm from './ParticipantForm';
 import OtpVerification from './OtpVerification';
 import RegistrationReview from './RegistrationReview';
 import RegistrationSuccess from './RegistrationSuccess';
-import FormField, { inputBaseClass } from './FormField';
+import FormField from './FormField';
+import { inputBaseClass } from '../utils/formStyles';
 import LoadingButton from './LoadingButton';
 import {
   createEmptyParticipant,
