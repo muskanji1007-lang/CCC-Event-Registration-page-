@@ -29,7 +29,7 @@ A responsive, modern React + Vite frontend for **Cloud Computing Cell (CCC), AKG
 This repository contains the **frontend web application** for CCC's upcoming campus event for **1st-year (2026 batch)** students:
 - **Clean Editorial Aesthetic**: Deep charcoal surfaces paired with crisp typography and subtle lime-green highlights, free from heavy neon glows or cluttered animations.
 - **Responsive Across Devices**: Designed for mobile (`390px+`), tablet, and desktop (`1280px+`) viewports with zero horizontal overflow.
-- **Official CCC Branding**: Custom SVG triple-C Cloud Computing Cell emblem in the navbar, footer, and browser favicon.
+- **Official CCC Branding**: Official triple-C Cloud Computing Cell emblem in the navbar, footer, and browser favicon.
 - **Single-File Content Config**: All unfinalized placeholders (event name, date, venue, coordinators, social links) live in `src/config/eventConfig.js`.
 - **4-Step Registration Workflow**: Guided steps covering participant details, Turnstile CAPTCHA + 6-digit OTP verification, pre-flight review, and confirmation receipt lookup.
 
@@ -116,7 +116,7 @@ Editing a participant's Full Name or Student Number automatically clears any pre
 ```text
 ccc-event-registration/
 ├── public/
-│   └── ccc-logo.svg                        # Official CCC triple-C SVG logo & favicon
+│   └── ccc-logo.png                        # Official CCC triple-C logo & favicon
 ├── .env.example                            # Frontend environment variable template
 ├── .gitignore                              # Excludes node_modules, dist, and .env files
 ├── eslint.config.js                        # ESLint 9 configuration
@@ -138,7 +138,7 @@ ccc-event-registration/
     │   └── validation.js                   # Form field validation helpers
     └── components/
         ├── AboutSection.jsx                # Editorial event overview section
-        ├── CccLogo.jsx                     # Reusable CCC monogram SVG component
+        ├── CccLogo.jsx                     # Reusable CCC monogram logo component
         ├── EventHighlights.jsx             # 6-card event details grid
         ├── Footer.jsx                      # Footer with CCC identity, contacts & socials
         ├── FormField.jsx                   # Accessible label & validation message wrapper
