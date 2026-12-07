@@ -97,20 +97,20 @@ function ParticipantOtpCard({ label, participant, onVerified }) {
 
   if (participant.emailVerified) {
     return (
-      <div className="rounded-lg border border-[#B6E36A]/40 bg-[#181A1E] p-5 sm:p-6">
+      <div className="rounded-lg border border-[#E2C07D]/45 bg-[#111115] p-5 sm:p-6">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <span className="font-mono text-[11px] uppercase tracking-wider text-[#B6E36A]">
+            <span className="font-mono text-[11px] uppercase tracking-wider text-[#E2C07D]">
               {label}
             </span>
-            <h4 className="mt-1 text-base font-semibold text-[#F5F5F5]">
+            <h4 className="mt-1 text-base font-semibold text-[#F4F3EE]">
               {participant.fullName}
             </h4>
-            <p className="mt-0.5 break-all font-mono text-xs text-[#9CA3AF]">
+            <p className="mt-0.5 break-all font-mono text-xs text-[#9A9AA2]">
               {participant.collegeEmail}
             </p>
           </div>
-          <span className="inline-flex items-center gap-1.5 rounded border border-[#B6E36A]/40 bg-[#B6E36A]/10 px-3 py-1.5 font-mono text-xs font-medium text-[#B6E36A]">
+          <span className="inline-flex items-center gap-1.5 rounded border border-[#E2C07D]/40 bg-[#E2C07D]/10 px-3 py-1.5 font-mono text-xs font-medium text-[#E2C07D]">
             <CheckCircle2 className="h-4 w-4" aria-hidden="true" />
             Email Verified
           </span>
@@ -120,28 +120,28 @@ function ParticipantOtpCard({ label, participant, onVerified }) {
   }
 
   return (
-    <div className="rounded-lg border border-[#2A2E37] bg-[#181A1E] p-5 sm:p-6">
-      <div className="flex flex-wrap items-start justify-between gap-2 border-b border-[#2A2E37] pb-4">
+    <div className="rounded-lg border border-[#27272E] bg-[#111115] p-5 sm:p-6">
+      <div className="flex flex-wrap items-start justify-between gap-2 border-b border-[#27272E] pb-4">
         <div className="min-w-0">
-          <span className="font-mono text-[11px] uppercase tracking-wider text-[#B6E36A]">
+          <span className="font-mono text-[11px] uppercase tracking-wider text-[#E2C07D]">
             {label}
           </span>
-          <h4 className="mt-1 text-base font-semibold text-[#F5F5F5]">
+          <h4 className="mt-1 text-base font-semibold text-[#F4F3EE]">
             {participant.fullName} ({participant.studentNumber})
           </h4>
-          <p className="mt-0.5 break-all font-mono text-xs text-[#9CA3AF]">
+          <p className="mt-0.5 break-all font-mono text-xs text-[#9A9AA2]">
             {sentEmail}
           </p>
         </div>
-        <span className="inline-flex items-center gap-1 rounded border border-[#2A2E37] bg-[#202329] px-2.5 py-1 font-mono text-[11px] text-[#9CA3AF]">
-          <ShieldCheck className="h-3.5 w-3.5 text-[#B6E36A]" aria-hidden="true" />
+        <span className="inline-flex items-center gap-1 rounded border border-[#27272E] bg-[#1A1A20] px-2.5 py-1 font-mono text-[11px] text-[#D4D3CE]">
+          <ShieldCheck className="h-3.5 w-3.5 text-[#E2C07D]" aria-hidden="true" />
           Turnstile + OTP
         </span>
       </div>
 
       <div className="mt-5 space-y-4">
         <div>
-          <p className="mb-2 text-xs text-[#9CA3AF]">
+          <p className="mb-2 text-xs text-[#9A9AA2]">
             {otpSent
               ? 'Solve a fresh security check if you need to resend a new OTP.'
               : 'Complete the security verification below to dispatch a 6-digit OTP to your college inbox.'}
@@ -175,14 +175,14 @@ function ParticipantOtpCard({ label, participant, onVerified }) {
           </LoadingButton>
         ) : (
           <div className="space-y-4">
-            <div className="rounded-md border border-[#B6E36A]/30 bg-[#B6E36A]/10 p-3 text-xs text-[#E5E7EB]">
+            <div className="rounded-md border border-[#E2C07D]/35 bg-[#E2C07D]/10 p-3 text-xs text-[#D4D3CE]">
               <div className="flex items-start gap-2">
-                <MailCheck className="mt-0.5 h-4 w-4 shrink-0 text-[#B6E36A]" aria-hidden="true" />
+                <MailCheck className="mt-0.5 h-4 w-4 shrink-0 text-[#E2C07D]" aria-hidden="true" />
                 <div>
-                  <p className="font-medium text-[#F5F5F5]">
+                  <p className="font-medium text-[#F4F3EE]">
                     {statusMessage || `6-digit OTP sent to ${sentEmail}.`}
                   </p>
-                  <p className="mt-1 flex items-center gap-1.5 text-[#9CA3AF]">
+                  <p className="mt-1 flex items-center gap-1.5 text-[#9A9AA2]">
                     <Clock className="h-3 w-3" aria-hidden="true" />
                     Code expires in 5 minutes and is single-use.
                   </p>
@@ -194,9 +194,9 @@ function ParticipantOtpCard({ label, participant, onVerified }) {
               <div>
                 <label
                   htmlFor={`otp-input-${participant.studentNumber}`}
-                  className="mb-1.5 block text-xs font-medium text-[#D1D5DB]"
+                  className="mb-1.5 block text-xs font-medium text-[#D4D3CE]"
                 >
-                  Enter 6-Digit OTP <span className="text-[#B6E36A]">*</span>
+                  Enter 6-Digit OTP <span className="text-[#E2C07D]">*</span>
                 </label>
                 <input
                   id={`otp-input-${participant.studentNumber}`}
@@ -209,7 +209,7 @@ function ParticipantOtpCard({ label, participant, onVerified }) {
                   }
                   placeholder="000000"
                   autoComplete="one-time-code"
-                  className="w-full rounded-md border border-[#2A2E37] bg-[#101113] px-4 py-3 text-center font-mono text-xl tracking-[0.4em] text-[#F5F5F5] placeholder-[#373C47] focus:border-[#B6E36A] focus:outline-none"
+                  className="w-full rounded-md border border-[#27272E] bg-[#0B0B0D] px-4 py-3 text-center font-mono text-xl tracking-[0.4em] text-[#F4F3EE] placeholder-[#363640] focus:border-[#E2C07D] focus:outline-none"
                 />
               </div>
 
@@ -270,7 +270,7 @@ export default function OtpVerification({
 
   return (
     <div className="space-y-6">
-      <div className="rounded-md border border-[#2A2E37] bg-[#181A1E] px-4 py-3 text-xs leading-relaxed text-[#9CA3AF]">
+      <div className="rounded-md border border-[#27272E] bg-[#111115] px-4 py-3 text-xs leading-relaxed text-[#9A9AA2]">
         {registrationType === 'team'
           ? 'Both the Team Leader and Teammate must independently complete the CAPTCHA and verify the 6-digit OTP sent to their respective AKGEC email.'
           : 'Complete the security CAPTCHA and verify the 6-digit OTP sent to your official AKGEC email before reviewing your submission.'}
@@ -301,7 +301,7 @@ export default function OtpVerification({
         </div>
       )}
 
-      <div className="flex flex-col-reverse gap-3 border-t border-[#2A2E37] pt-5 sm:flex-row sm:justify-between">
+      <div className="flex flex-col-reverse gap-3 border-t border-[#27272E] pt-5 sm:flex-row sm:justify-between">
         <LoadingButton
           type="button"
           variant="ghost"
