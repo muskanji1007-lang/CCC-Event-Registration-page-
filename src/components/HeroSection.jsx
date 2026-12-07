@@ -50,48 +50,48 @@ export default function HeroSection({ onOpenRegister, onOpenHighlights }) {
     >
       {/* Top Society Pill */}
       <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
-        <div className="inline-flex items-center gap-2.5 rounded-md border border-[#263449] bg-[#151F30] px-3 py-1.5 font-mono text-xs text-[#F1F5F9]">
+        <div className="inline-flex items-center gap-2.5 rounded-md border border-[#27272E] bg-[#141418]/90 px-3 py-1.5 font-mono text-xs text-[#F4F3EE]">
           <span className="relative flex h-2 w-2" aria-hidden="true">
-            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#38BDF8] opacity-75" />
-            <span className="relative inline-flex h-2 w-2 rounded-full bg-[#38BDF8]" />
+            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#E2C07D] opacity-75" />
+            <span className="relative inline-flex h-2 w-2 rounded-full bg-[#E2C07D]" />
           </span>
           <span>
             {EVENT_CONFIG.societyName.toUpperCase()} PRESENTS
           </span>
         </div>
 
-        <span className="rounded-md border border-[#38BDF8]/35 bg-[#38BDF8]/10 px-3 py-1 font-mono text-xs font-medium text-[#A5F3FC]">
+        <span className="rounded-md border border-[#E2C07D]/35 bg-[#E2C07D]/10 px-3 py-1 font-mono text-xs font-medium text-[#E2C07D]">
           {EVENT_CONFIG.eventStatusBadge}
         </span>
       </div>
 
       {/* Main Framed Cover Container */}
       <motion.div
-        whileHover={{ borderColor: 'rgba(56, 189, 248, 0.38)' }}
+        whileHover={{ borderColor: 'rgba(226, 192, 125, 0.42)' }}
         transition={{ duration: 0.25 }}
-        className="rounded-xl border border-[#263449] bg-[#151F30] p-6 shadow-xl sm:p-8 lg:p-10"
+        className="rounded-xl border border-[#27272E] bg-[#141418]/82 p-6 shadow-2xl backdrop-blur-md sm:p-8 lg:p-10"
       >
         {/* Container Header Bar */}
-        <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#263449] pb-5">
+        <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#27272E] pb-5">
           <div className="flex items-center gap-3">
             <motion.div
               whileHover={{ rotate: 10, scale: 1.05 }}
               transition={{ type: 'spring', stiffness: 300, damping: 18 }}
-              className="flex h-11 w-11 items-center justify-center rounded-lg border border-[#263449] bg-[#0B1220] p-1.5"
+              className="flex h-11 w-11 items-center justify-center rounded-lg border border-[#27272E] bg-[#0B0B0D] p-1.5"
             >
               <CccLogo className="h-7 w-7" />
             </motion.div>
             <div>
-              <p className="font-mono text-xs font-semibold uppercase tracking-wider text-[#38BDF8]">
+              <p className="font-mono text-xs font-semibold uppercase tracking-wider text-[#E2C07D]">
                 {EVENT_CONFIG.societyShort} · {EVENT_CONFIG.collegeShort}
               </p>
-              <p className="text-sm font-medium text-[#CBD5E1]">
+              <p className="text-sm font-medium text-[#D4D3CE]">
                 {EVENT_CONFIG.eventName}
               </p>
             </div>
           </div>
 
-          <span className="rounded-md border border-[#263449] bg-[#101827] px-3 py-1.5 font-mono text-xs text-[#A5F3FC]">
+          <span className="rounded-md border border-[#27272E] bg-[#1A1A20] px-3 py-1.5 font-mono text-xs text-[#D4D3CE]">
             100% Free Entry · Batch 2026
           </span>
         </div>
@@ -103,7 +103,7 @@ export default function HeroSection({ onOpenRegister, onOpenHighlights }) {
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.4, delay: 0.08 }}
-              className="text-3xl font-bold tracking-tight text-[#F1F5F9] sm:text-5xl lg:leading-[1.08]"
+              className="text-3xl font-bold tracking-tight text-[#F4F3EE] sm:text-5xl lg:leading-[1.08]"
             >
               {EVENT_CONFIG.heroHeadline}
             </motion.h1>
@@ -112,7 +112,7 @@ export default function HeroSection({ onOpenRegister, onOpenHighlights }) {
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.4, delay: 0.15 }}
-              className="mt-4 max-w-xl text-sm leading-relaxed text-[#94A3B8] sm:text-base"
+              className="mt-4 max-w-xl text-sm leading-relaxed text-[#9A9AA2] sm:text-base"
             >
               {EVENT_CONFIG.heroDescription}
             </motion.p>
@@ -128,7 +128,7 @@ export default function HeroSection({ onOpenRegister, onOpenHighlights }) {
                 whileHover={{ y: -2 }}
                 whileTap={{ scale: 0.98 }}
                 onClick={onOpenRegister}
-                className="inline-flex items-center gap-2 rounded-md border border-[#38BDF8] bg-[#38BDF8] px-5 py-3 text-sm font-semibold text-[#0B1220] transition-colors hover:bg-[#7DD3FC]"
+                className="inline-flex items-center gap-2 rounded-md border border-[#E2C07D] bg-[#E2C07D] px-5 py-3 text-sm font-semibold text-[#0B0B0D] transition-colors hover:bg-[#EDD29C]"
               >
                 <span>Register Now</span>
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -139,7 +139,7 @@ export default function HeroSection({ onOpenRegister, onOpenHighlights }) {
                 whileHover={{ y: -2 }}
                 whileTap={{ scale: 0.98 }}
                 onClick={onOpenHighlights}
-                className="inline-flex items-center rounded-md border border-[#263449] bg-[#101827] px-5 py-3 text-sm font-medium text-[#F1F5F9] transition-colors hover:border-[#38BDF8]/50 hover:text-[#A5F3FC]"
+                className="inline-flex items-center rounded-md border border-[#27272E] bg-[#1A1A20] px-5 py-3 text-sm font-medium text-[#F4F3EE] transition-colors hover:border-[#E2C07D]/55 hover:text-[#EDD29C]"
               >
                 Event Highlights
               </motion.button>
@@ -153,20 +153,20 @@ export default function HeroSection({ onOpenRegister, onOpenHighlights }) {
               animate={{ opacity: 1, scale: 1 }}
               transition={{ duration: 0.4, delay: 0.16 }}
               whileHover={{ y: -2 }}
-              className="rounded-lg border border-[#263449] bg-[#0B1220] p-5"
+              className="rounded-lg border border-[#27272E] bg-[#0B0B0D] p-5"
             >
-              <div className="flex items-center justify-between border-b border-[#263449] pb-3.5">
-                <div className="flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-[#94A3B8]">
-                  <Terminal className="h-3.5 w-3.5 text-[#38BDF8]" aria-hidden="true" />
+              <div className="flex items-center justify-between border-b border-[#27272E] pb-3.5">
+                <div className="flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-[#9A9AA2]">
+                  <Terminal className="h-3.5 w-3.5 text-[#E2C07D]" aria-hidden="true" />
                   <span>Registration Brief</span>
                 </div>
-                <span className="inline-flex items-center gap-1.5 font-mono text-[11px] text-[#38BDF8]">
-                  <span className="h-1.5 w-1.5 rounded-full bg-[#38BDF8]" aria-hidden="true" />
+                <span className="inline-flex items-center gap-1.5 font-mono text-[11px] text-[#E2C07D]">
+                  <span className="h-1.5 w-1.5 rounded-full bg-[#E2C07D]" aria-hidden="true" />
                   READY
                 </span>
               </div>
 
-              <dl className="mt-3 divide-y divide-[#263449] text-xs sm:text-sm">
+              <dl className="mt-3 divide-y divide-[#27272E] text-xs sm:text-sm">
                 {BRIEF_ROWS.map((row, idx) => (
                   <motion.div
                     key={row.key}
@@ -175,16 +175,16 @@ export default function HeroSection({ onOpenRegister, onOpenHighlights }) {
                     transition={{ duration: 0.25, delay: 0.2 + idx * 0.05 }}
                     className="flex items-center justify-between gap-4 py-2.5"
                   >
-                    <dt className="font-mono text-[11px] uppercase tracking-wider text-[#64748B]">
+                    <dt className="font-mono text-[11px] uppercase tracking-wider text-[#6E6E77]">
                       {row.key}
                     </dt>
                     <dd
                       className={`text-right ${
                         row.accent
-                          ? 'font-mono text-xs font-medium text-[#38BDF8]'
+                          ? 'font-mono text-xs font-medium text-[#E2C07D]'
                           : row.mono
-                          ? 'font-mono text-xs text-[#A5F3FC]'
-                          : 'font-medium text-[#F1F5F9]'
+                          ? 'font-mono text-xs text-[#D4D3CE]'
+                          : 'font-medium text-[#F4F3EE]'
                       }`}
                     >
                       {row.value}
@@ -193,9 +193,9 @@ export default function HeroSection({ onOpenRegister, onOpenHighlights }) {
                 ))}
               </dl>
 
-              <div className="mt-3 rounded border border-[#263449] bg-[#101827] px-3 py-2 font-mono text-[11px] text-[#94A3B8]">
-                <span className="text-[#38BDF8]">&gt;</span> Click{' '}
-                <span className="text-[#F1F5F9]">Register Now</span> to open the form
+              <div className="mt-3 rounded border border-[#27272E] bg-[#141418] px-3 py-2 font-mono text-[11px] text-[#9A9AA2]">
+                <span className="text-[#E2C07D]">&gt;</span> Click{' '}
+                <span className="text-[#F4F3EE]">Register Now</span> to open the form
               </div>
             </motion.div>
           </div>
@@ -212,17 +212,17 @@ export default function HeroSection({ onOpenRegister, onOpenHighlights }) {
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.3, delay: 0.22 + idx * 0.06 }}
-              whileHover={{ y: -3, borderColor: 'rgba(56, 189, 248, 0.45)' }}
-              className="rounded-lg border border-[#263449] bg-[#151F30] p-4 transition-colors"
+              whileHover={{ y: -3, borderColor: 'rgba(226, 192, 125, 0.45)' }}
+              className="rounded-lg border border-[#27272E] bg-[#1A1A20]/92 p-4 backdrop-blur-sm transition-colors"
             >
               <div className="flex items-center justify-between">
-                <span className="font-mono text-[11px] uppercase tracking-wider text-[#94A3B8]">
+                <span className="font-mono text-[11px] uppercase tracking-wider text-[#9A9AA2]">
                   {card.label}
                 </span>
-                <Icon className="h-3.5 w-3.5 text-[#38BDF8]" aria-hidden="true" />
+                <Icon className="h-3.5 w-3.5 text-[#E2C07D]" aria-hidden="true" />
               </div>
-              <p className="mt-2 text-sm font-semibold text-[#F1F5F9]">{card.value}</p>
-              <p className="mt-1 text-xs text-[#94A3B8]">{card.sub}</p>
+              <p className="mt-2 text-sm font-semibold text-[#F4F3EE]">{card.value}</p>
+              <p className="mt-1 text-xs text-[#9A9AA2]">{card.sub}</p>
             </motion.div>
           );
         })}
