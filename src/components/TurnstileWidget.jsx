@@ -97,7 +97,7 @@ const TurnstileWidget = forwardRef(function TurnstileWidget(
     <div className="space-y-2">
       <div
         ref={containerRef}
-        className="flex min-h-[65px] items-center justify-center overflow-x-auto rounded-md border border-[#2A2E37] bg-[#101113] p-2"
+        className="flex min-h-[65px] items-center justify-center overflow-x-auto rounded-md border border-[#27272E] bg-[#0B0B0D] p-2"
       />
       {scriptFailed && (
         <p role="alert" className="text-xs text-rose-400">
