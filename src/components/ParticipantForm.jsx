@@ -1,8 +1,8 @@
 import React from 'react';
 import { CheckCircle2, Mail, RefreshCw } from 'lucide-react';
 import FormField from './FormField';
-import { inputBaseClass } from '../utils/formStyles';
 import LoadingButton from './LoadingButton';
+import { inputBaseClass } from '../utils/formStyles';
 import { BRANCHES, GENDERS, RESIDENCES } from '../utils/validation';
 
 export default function ParticipantForm({
@@ -21,11 +21,11 @@ export default function ParticipantForm({
     /^26\d{5,6}$/.test(participant.studentNumber.trim());
 
   return (
-    <div className="rounded-lg border border-[#2A2E37] bg-[#181A1E] p-5 sm:p-6">
-      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#2A2E37] pb-4">
+    <div className="rounded-lg border border-[#27272E] bg-[#111115] p-5 sm:p-6">
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#27272E] pb-4">
         <div>
-          <h3 className="text-base font-semibold text-[#F5F5F5]">{title}</h3>
-          <p className="mt-0.5 text-xs text-[#9CA3AF]">
+          <h3 className="text-base font-semibold text-[#F4F3EE]">{title}</h3>
+          <p className="mt-0.5 text-xs text-[#9A9AA2]">
             {participant.isLeader
               ? 'Official registration confirmation email will be sent to this participant.'
               : 'Must independently verify their @akgec.ac.in college email via OTP.'}
@@ -34,8 +34,8 @@ export default function ParticipantForm({
         <span
           className={`rounded border px-2.5 py-1 font-mono text-[11px] font-medium uppercase tracking-wider ${
             participant.isLeader
-              ? 'border-[#B6E36A]/40 bg-[#B6E36A]/10 text-[#B6E36A]'
-              : 'border-[#373C47] bg-[#202329] text-[#D1D5DB]'
+              ? 'border-[#E2C07D]/40 bg-[#E2C07D]/10 text-[#E2C07D]'
+              : 'border-[#27272E] bg-[#1A1A20] text-[#D4D3CE]'
           }`}
         >
           {badgeLabel}
@@ -86,33 +86,33 @@ export default function ParticipantForm({
 
         {/* Derived AKGEC College Email Box */}
         <div className="sm:col-span-2">
-          <div className="rounded-md border border-[#2A2E37] bg-[#101113] p-3.5">
+          <div className="rounded-md border border-[#27272E] bg-[#0B0B0D] p-3.5">
             <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
               <div className="min-w-0 flex-1">
-                <div className="flex items-center gap-2 text-xs font-medium text-[#D1D5DB]">
-                  <Mail className="h-3.5 w-3.5 text-[#B6E36A]" aria-hidden="true" />
+                <div className="flex items-center gap-2 text-xs font-medium text-[#D4D3CE]">
+                  <Mail className="h-3.5 w-3.5 text-[#E2C07D]" aria-hidden="true" />
                   <span>Official AKGEC College Email</span>
-                  <span className="text-[#B6E36A]">*</span>
+                  <span className="text-[#E2C07D]">*</span>
                 </div>
 
                 {participant.collegeEmail ? (
                   <div className="mt-1.5 flex flex-wrap items-center gap-2">
-                    <span className="break-all font-mono text-sm text-[#F5F5F5]">
+                    <span className="break-all font-mono text-sm text-[#F4F3EE]">
                       {participant.collegeEmail}
                     </span>
                     {participant.emailVerified ? (
-                      <span className="inline-flex items-center gap-1 rounded bg-[#B6E36A]/15 px-2 py-0.5 font-mono text-[11px] text-[#B6E36A]">
+                      <span className="inline-flex items-center gap-1 rounded bg-[#E2C07D]/15 px-2 py-0.5 font-mono text-[11px] text-[#E2C07D]">
                         <CheckCircle2 className="h-3 w-3" aria-hidden="true" />
                         Verified
                       </span>
                     ) : (
-                      <span className="rounded bg-[#202329] px-2 py-0.5 font-mono text-[11px] text-[#9CA3AF]">
+                      <span className="rounded bg-[#1A1A20] px-2 py-0.5 font-mono text-[11px] text-[#9A9AA2]">
                         Pending OTP Verification
                       </span>
                     )}
                   </div>
                 ) : (
-                  <p className="mt-1 text-xs text-[#6B7280]">
+                  <p className="mt-1 text-xs text-[#9A9AA2]">
                     Enter Full Name and Student Number, then generate your official @akgec.ac.in email from the server.
                   </p>
                 )}
