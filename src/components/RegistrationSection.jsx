@@ -292,7 +292,7 @@ export default function RegistrationSection({
       </div>
 
       {/* macOS-Style Floating Window Container */}
-      <div className="overflow-hidden rounded-xl border border-[#27272E] bg-[#141418]/95 shadow-2xl backdrop-blur-md">
+      <div className="overflow-hidden rounded-xl border border-[#27272E] bg-[#141418]/88 shadow-2xl backdrop-blur-md">
         {/* macOS Window Titlebar */}
         <div className="flex items-center justify-between border-b border-[#27272E] bg-[#111115] px-4 py-3 sm:px-5">
           <div className="flex items-center gap-2">
