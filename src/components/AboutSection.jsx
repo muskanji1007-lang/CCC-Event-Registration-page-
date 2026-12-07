@@ -1,53 +1,92 @@
 import React from 'react';
+import { motion } from 'framer-motion';
+import { ArrowLeft, ArrowRight } from 'lucide-react';
 import { EVENT_CONFIG } from '../config/eventConfig';
 
-export default function AboutSection() {
+export default function AboutSection({ onBackHome, onOpenRegister }) {
   const { about } = EVENT_CONFIG;
 
   return (
-    <section id="about" className="border-b border-[#2A2E37] bg-[#181A1E]/40">
-      <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-20 lg:px-8">
+    <motion.section
+      initial={{ opacity: 0, y: 14 }}
+      animate={{ opacity: 1, y: 0 }}
+      exit={{ opacity: 0, y: -10 }}
+      transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
+      className="mx-auto w-full max-w-6xl px-4 py-8 sm:px-6 sm:py-10 lg:px-8"
+    >
+      <div className="mb-4 flex items-center justify-between">
+        <button
+          type="button"
+          onClick={onBackHome}
+          className="inline-flex items-center gap-1.5 font-mono text-xs text-[#94A3B8] transition-colors hover:text-[#38BDF8]"
+        >
+          <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
+          <span>Back to Home</span>
+        </button>
+      </div>
+
+      <div className="rounded-xl border border-[#263449] bg-[#151F30] p-6 sm:p-8 lg:p-10">
         <div className="grid gap-10 lg:grid-cols-12 lg:gap-12">
           <div className="lg:col-span-5">
-            <p className="font-mono text-xs uppercase tracking-widest text-[#B6E36A]">
+            <p className="font-mono text-xs uppercase tracking-widest text-[#38BDF8]">
               {about.eyebrow}
             </p>
-            <h2 className="mt-3 text-2xl font-bold tracking-tight text-[#F5F5F5] sm:text-3xl">
+            <h2 className="mt-3 text-2xl font-bold tracking-tight text-[#F1F5F9] sm:text-3xl">
               {about.heading}
             </h2>
-            <p className="mt-4 text-sm leading-relaxed text-[#D1D5DB] sm:text-base">
+            <p className="mt-4 text-sm leading-relaxed text-[#CBD5E1] sm:text-base">
               {about.lead}
             </p>
           </div>
 
           <div className="space-y-4 lg:col-span-7">
             {about.paragraphs.map((paragraph, idx) => (
-              <p key={idx} className="text-sm leading-relaxed text-[#9CA3AF] sm:text-base">
+              <p key={idx} className="text-sm leading-relaxed text-[#94A3B8] sm:text-base">
                 {paragraph}
               </p>
             ))}
 
-            <div className="mt-8 grid gap-4 pt-4 sm:grid-cols-3">
-              {about.pillars.map((pillar) => (
-                <div
+            <div className="mt-6 grid gap-4 pt-2 sm:grid-cols-3">
+              {about.pillars.map((pillar, idx) => (
+                <motion.div
                   key={pillar.code}
-                  className="rounded-lg border border-[#2A2E37] bg-[#1C1F24] p-5 transition-colors hover:border-[#373C47]"
+                  initial={{ opacity: 0, y: 12 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.25, delay: 0.08 + idx * 0.06 }}
+                  whileHover={{ y: -3, borderColor: 'rgba(56, 189, 248, 0.45)' }}
+                  className="rounded-lg border border-[#263449] bg-[#101827] p-5 transition-colors"
                 >
-                  <span className="font-mono text-xs font-medium text-[#B6E36A]">
+                  <span className="font-mono text-xs font-medium text-[#A5F3FC]">
                     {pillar.code}
                   </span>
-                  <h3 className="mt-2.5 text-sm font-semibold text-[#F5F5F5]">
+                  <h3 className="mt-2.5 text-sm font-semibold text-[#F1F5F9]">
                     {pillar.title}
                   </h3>
-                  <p className="mt-2 text-xs leading-relaxed text-[#9CA3AF]">
+                  <p className="mt-2 text-xs leading-relaxed text-[#94A3B8]">
                     {pillar.description}
                   </p>
-                </div>
+                </motion.div>
               ))}
             </div>
           </div>
         </div>
+
+        <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-[#263449] pt-6">
+          <p className="text-xs text-[#94A3B8]">
+            Open to 1st-year (2026 batch) AKGEC students.
+          </p>
+          <motion.button
+            type="button"
+            whileHover={{ y: -1 }}
+            whileTap={{ scale: 0.98 }}
+            onClick={onOpenRegister}
+            className="inline-flex items-center gap-2 rounded-md border border-[#38BDF8] bg-[#38BDF8] px-5 py-2.5 text-sm font-semibold text-[#0B1220] transition-colors hover:bg-[#7DD3FC]"
+          >
+            <span>Register Now</span>
+            <ArrowRight className="h-4 w-4" aria-hidden="true" />
+          </motion.button>
+        </div>
       </div>
-    </section>
+    </motion.section>
   );
 }
