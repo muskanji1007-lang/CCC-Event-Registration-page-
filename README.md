@@ -1,9 +1,9 @@
 # CCC Event Registration — Frontend
 
 > **Registration Notice**  
-> Upcoming technical event registration for **1st-year (2026 batch)** students of **Ajay Kumar Garg Engineering College (AKGEC), Ghaziabad**, hosted by the **Cloud Computing Cell (CCC)**. Registration is completely free. Event title, schedule, and venue placeholders can be updated in a single configuration file once finalized.
+> Upcoming technical event registration for **1st-year (2026 batch)** students of **Ajay Kumar Garg Engineering College (AKGEC), Ghaziabad**, hosted by the **Cloud Computing Cell (CCC)**. Participation is completely free (`₹0`). Event title, schedule, venue, and coordinator placeholders can be updated in a single configuration file once finalized.
 
-A responsive, modern React + Vite frontend for **Cloud Computing Cell (CCC), AKGEC** featuring a dark editorial layout, official CCC branding, Solo & Team registration flows, institutional email verification UI, and Cloudflare Turnstile integration.
+A responsive, animated React + Vite registration portal for **Cloud Computing Cell (CCC), AKGEC** featuring a Matte Obsidian + Warm Champagne Gold aesthetic, a 60fps shooting-star and rotating-orbit CCC backdrop, macOS-style spring-animated registration windows, Solo & Team flows, and institutional email verification UI.
 
 ---
 
@@ -12,7 +12,7 @@ A responsive, modern React + Vite frontend for **Cloud Computing Cell (CCC), AKG
 1. [Overview & Highlights](#1-overview--highlights)
 2. [Tech Stack](#2-tech-stack)
 3. [Visual Design & Color Palette](#3-visual-design--color-palette)
-4. [Page Sections & Registration Flow](#4-page-sections--registration-flow)
+4. [Portal Views & Registration Flow](#4-portal-views--registration-flow)
 5. [Solo & Team Participation Rules](#5-solo--team-participation-rules)
 6. [Client-Side Form Validation](#6-client-side-form-validation)
 7. [Architecture & Folder Structure](#7-architecture--folder-structure)
@@ -21,19 +21,20 @@ A responsive, modern React + Vite frontend for **Cloud Computing Cell (CCC), AKG
 10. [Frontend Environment Configuration](#10-frontend-environment-configuration)
 11. [Available Scripts](#11-available-scripts)
 12. [Vercel Deployment Guide](#12-vercel-deployment-guide)
+13. [Frontend Troubleshooting](#13-frontend-troubleshooting)
 
 ---
 
 ## 1. Overview & Highlights
 
 This repository contains the **frontend web application** for CCC's upcoming campus event for **1st-year (2026 batch)** students:
-- **Clean Editorial Aesthetic**: Matte obsidian surfaces paired with crisp typography and warm champagne-gold highlights, free from generic AI purple/blue neon gradients.
-- **Animated CCC Backdrop**: Subtle rotating orbital rings and breathing official CCC triple-C emblem behind the registration portal.
-- **macOS-Style Registration Window**: Clicking Register opens the Registration Desk with smooth spring-zoom open/close window controls (`Esc`, close, and minimize).
-- **Responsive Across Devices**: Designed for mobile (`390px+`), tablet, and desktop (`1280px+`) viewports with zero horizontal overflow.
-- **Official CCC Branding**: Official triple-C Cloud Computing Cell emblem in the navbar, footer, and browser favicon.
+- **Refined Non-AI Color Identity**: Matte obsidian surfaces (`#0B0B0D` / `#141418`) paired with warm ivory typography (`#F4F3EE`) and champagne-gold accents (`#E2C07D`) — free from generic neon purple/blue gradients.
+- **Live Shooting-Star & Orbit Backdrop**: Smooth 60fps HTML5 `<canvas>` diagonal shooting-star streaks, subtle twinkling stars, 3 counter-rotating concentric orbital rings with glowing satellite nodes, and the centered breathing CCC emblem (`prefers-reduced-motion` aware).
+- **Registration-First Portal Format**: Compact above-the-fold cover with in-place view tabs (`Home`, `About`, `Highlights`), keeping the page focused rather than a long scrolling landing page.
+- **macOS-Style Registration Window**: Clicking **Register Now** opens the Registration Desk with macOS spring-zoom animation, interactive red/amber/green titlebar controls (`×` / minimize / `Esc`), and an animated progress bar.
+- **Official CCC Branding**: Official triple-C Cloud Computing Cell PNG emblem in the backdrop, navbar, registration desk titlebar, footer, and browser favicon.
 - **Single-File Content Config**: All unfinalized placeholders (event name, date, venue, coordinators, social links) live in `src/config/eventConfig.js`.
-- **4-Step Registration Workflow**: Guided steps covering participant details, Turnstile CAPTCHA + 6-digit OTP verification, pre-flight review, and confirmation receipt lookup.
+- **Responsive Across Devices**: Tested cleanly across mobile (`390px+`), tablet, and desktop (`1280px+`) viewports with zero horizontal overflow.
 
 ---
 
@@ -41,6 +42,7 @@ This repository contains the **frontend web application** for CCC's upcoming cam
 
 - **UI Library**: React 18 (`react`, `react-dom`)
 - **Build Tool**: Vite 7 (`@vitejs/plugin-react`)
+- **Animations**: Framer Motion (`framer-motion`) + HTML5 Canvas 2D (`CccBackdrop.jsx`)
 - **Styling**: Tailwind CSS 3.4 + PostCSS + Autoprefixer
 - **Icons**: `lucide-react`
 - **Typography**: `Inter` (UI & headings) and `JetBrains Mono` (tags, student numbers, OTP inputs, registration IDs)
@@ -54,7 +56,7 @@ This repository contains the **frontend web application** for CCC's upcoming cam
 | Role | Color | Usage |
 |------|-------|-------|
 | Main Background | `#0B0B0D` | Primary page canvas and form inputs |
-| Secondary Surface | `#111115` / `#141418` | Navbar, window titlebar, main framed containers |
+| Secondary Surface | `#111115` / `#141418` | Navbar, macOS titlebar, frosted cover & desk containers |
 | Elevated Cards | `#1A1A20` | Quick-fact tiles, secondary buttons, badges |
 | Borders | `#27272E` / `#363640` | Subtle hairline dividers and input outlines |
 | Primary Text | `#F4F3EE` | Headings, values, active form labels |
@@ -63,21 +65,22 @@ This repository contains the **frontend web application** for CCC's upcoming cam
 
 ---
 
-## 4. Page Sections & Registration Flow
+## 4. Portal Views & Registration Flow
 
 1. **Sticky Navbar (`Navbar.jsx`)**:
-   - CCC emblem + `CCC | AKGEC` identity, navigation links (`About`, `Highlights`, `Register Now`), and a collapsible mobile navigation drawer.
-2. **Hero Section (`HeroSection.jsx`)**:
-   - Bold headline (`"Something New Is Taking Shape."`), editable event name badge, short introduction for 2026-batch students, primary CTA, and a structured `Event Brief` summary card.
-3. **About the Event (`AboutSection.jsx`)**:
-   - Two-column editorial overview paired with three focused pillar cards (`Practical Engineering Focus`, `Solo or Duo Participation`, `Verified Campus Community`).
-4. **Event Highlights & Information (`EventHighlights.jsx`)**:
-   - Responsive 6-card grid displaying Event Title, Date & Schedule, Venue, Eligibility (`1st Year (2026 Batch)`), Team Format, and Free Registration Fee.
-5. **Registration Section (`RegistrationSection.jsx`)**:
+   - CCC emblem + `CCC | AKGEC` brand, animated view-switcher tabs (`Home`, `About`, `Highlights`), `Receipt` modal trigger, `Register Now` CTA, and mobile menu drawer.
+2. **Compact Cover View (`HeroSection.jsx`)**:
+   - Frosted hero container with `"Something New Is Taking Shape."`, editable event title, `Registration Brief` status card, `Register Now` CTA, and 4 quick-fact summary tiles (`Eligibility`, `Team Format`, `Date & Venue`, `Entry Fee`).
+3. **In-Place Info Views (`AboutSection.jsx`, `EventHighlights.jsx`)**:
+   - Dedicated tab views with `Back to Home` and `Register Now` actions, keeping the initial screen uncluttered.
+4. **macOS-Style Registration Desk (`RegistrationSection.jsx`)**:
+   - Opens only when clicking **Register Now** and closes smoothly back to `Home` via the titlebar controls or `Esc`:
    - **Step 01 — Details**: Mode selector (`Solo` or `Team`), Team Name, participant details, and `@akgec.ac.in` email generation.
    - **Step 02 — Verify Email**: Cloudflare Turnstile challenge, 6-digit OTP entry, and 60-second resend countdown per participant.
    - **Step 03 — Review**: Full summary of team/participant details before final confirmation, with an option to go back and edit.
-   - **Step 04 — Confirmed**: Displays confirmed Registration ID (with copy button), registration status, and a receipt verification drawer.
+   - **Step 04 — Confirmed**: Displays confirmed Registration ID (with copy button), registration status, and live receipt verification.
+5. **Receipt Lookup Modal (`ReceiptLookupModal.jsx`)**:
+   - Accessible from the navbar or registration desk using Registration ID and Student Number.
 6. **Footer (`Footer.jsx`)**:
    - Cloud Computing Cell (CCC) identity, coordinator contact placeholders, social link placeholders, and `"Think · Develop · Deploy"` tagline.
 
@@ -88,7 +91,7 @@ This repository contains the **frontend web application** for CCC's upcoming cam
 - **Eligibility**: Restricted to **1st-year (2026 batch)** AKGEC students (`26` student number prefix).
 - **Solo Registration**:
   - Single participant (`Team Leader`).
-  - Requires a unique team/participant alias and email verification.
+  - Requires a unique team/participant alias and institutional email verification.
 - **Team Registration**:
   - Exactly **2 participants**: `Member 01 · Team Leader` and `Member 02 · Teammate`.
   - Both participants must enter distinct `26`-batch student numbers and verify their respective `@akgec.ac.in` emails independently.
@@ -125,10 +128,10 @@ ccc-event-registration/
 ├── index.html                              # Fonts, favicon, and Turnstile client script
 ├── package.json                            # Dependencies and npm scripts
 ├── postcss.config.js                       # PostCSS plugins
-├── tailwind.config.js                      # Custom color & font theme tokens
+├── tailwind.config.js                      # Custom obsidian, ink & champagne theme tokens
 ├── vite.config.js                          # Vite React configuration
 └── src/
-    ├── App.jsx                             # Root layout
+    ├── App.jsx                             # View-switched portal layout & modals
     ├── index.css                           # Tailwind base styles & grid background utility
     ├── main.jsx                            # React entry point
     ├── config/
@@ -140,21 +143,21 @@ ccc-event-registration/
     │   └── validation.js                   # Form field validation helpers
     └── components/
         ├── AboutSection.jsx                # Editorial event overview view
-        ├── CccBackdrop.jsx                 # Subtle animated CCC orbital watermark backdrop
+        ├── CccBackdrop.jsx                 # Shooting-star canvas, rotating orbits & CCC watermark
         ├── CccLogo.jsx                     # Reusable CCC monogram logo component
         ├── EventHighlights.jsx             # Event details grid view
         ├── Footer.jsx                      # Footer with CCC identity, contacts & socials
         ├── FormField.jsx                   # Accessible label & validation message wrapper
         ├── HeroSection.jsx                 # Compact event cover & 4 quick-fact cards
-        ├── LoadingButton.jsx               # Button with variants & loading spinner
-        ├── Navbar.jsx                      # Sticky header, view tabs & mobile drawer
+        ├── LoadingButton.jsx               # Animated button with variants & loading spinner
+        ├── Navbar.jsx                      # Sticky header, animated view tabs & mobile drawer
         ├── OtpVerification.jsx             # Turnstile + 6-digit OTP verification cards
         ├── ParticipantForm.jsx             # Reusable participant form fields
         ├── ReceiptLookupModal.jsx          # macOS-style receipt lookup modal
         ├── RegistrationReview.jsx          # Pre-submission review summary
         ├── RegistrationSection.jsx         # macOS-style Registration Desk window (4 steps)
         ├── RegistrationSuccess.jsx         # Confirmed registration card & ID copy
-        ├── RegistrationTypeSelector.jsx    # Solo vs Team radio selector
+        ├── RegistrationTypeSelector.jsx    # Animated Solo vs Team radio selector
         └── TurnstileWidget.jsx             # Cloudflare Turnstile explicit widget wrapper
 ```
 
@@ -230,6 +233,17 @@ Open `src/config/eventConfig.js` to update event details whenever finalized:
 3. Keep **Framework Preset** as `Vite` and **Root Directory** as `./`.
 4. Add your `VITE_API_BASE_URL` and public `VITE_TURNSTILE_SITE_KEY` in Vercel Project Environment Variables.
 5. Deploy and verify responsive behavior on desktop and mobile viewports.
+
+---
+
+## 13. Frontend Troubleshooting
+
+1. **Cloudflare Turnstile widget does not load**
+   - Ensure ad-blockers or strict tracking blockers are not blocking `challenges.cloudflare.com`, and verify `VITE_TURNSTILE_SITE_KEY` is set correctly.
+2. **Student number shows validation error**
+   - Registrations are scoped to **1st-year (2026 batch)** students, so student numbers must be 7 or 8 digits starting with `26`.
+3. **Theme styles look stale during local development**
+   - If you modify `tailwind.config.js`, restart `npm run dev` so Vite regenerates Tailwind utility classes cleanly.
 
 ---
 
