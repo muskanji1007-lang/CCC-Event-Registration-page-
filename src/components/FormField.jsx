@@ -17,11 +17,11 @@ export default function FormField({
       {label && (
         <label
           htmlFor={id}
-          className="flex items-center justify-between text-xs font-medium tracking-wide text-[#D1D5DB]"
+          className="flex items-center justify-between text-xs font-medium tracking-wide text-[#CBD5E1]"
         >
           <span>
             {label}
-            {required && <span className="ml-1 text-[#B6E36A]">*</span>}
+            {required && <span className="ml-1 text-[#38BDF8]">*</span>}
           </span>
         </label>
       )}
@@ -33,7 +33,7 @@ export default function FormField({
           {error}
         </p>
       ) : hint ? (
-        <p id={hintId} className="text-xs text-[#6B7280]">
+        <p id={hintId} className="text-xs text-[#94A3B8]">
           {hint}
         </p>
       ) : null}
