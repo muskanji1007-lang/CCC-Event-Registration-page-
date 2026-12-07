@@ -69,7 +69,7 @@ export default function HeroSection({ onOpenRegister, onOpenHighlights }) {
       <motion.div
         whileHover={{ borderColor: 'rgba(226, 192, 125, 0.42)' }}
         transition={{ duration: 0.25 }}
-        className="rounded-xl border border-[#27272E] bg-[#141418]/82 p-6 shadow-2xl backdrop-blur-md sm:p-8 lg:p-10"
+        className="rounded-xl border border-[#27272E] bg-[#141418]/76 p-6 shadow-2xl backdrop-blur-md sm:p-8 lg:p-10"
       >
         {/* Container Header Bar */}
         <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#27272E] pb-5">
