@@ -46,51 +46,51 @@ export default function RegistrationSuccess({ result, onReset }) {
 
   return (
     <div className="space-y-6">
-      <div className="rounded-lg border border-[#B6E36A]/40 bg-[#B6E36A]/10 p-5 sm:p-6">
+      <div className="rounded-lg border border-[#E2C07D]/45 bg-[#E2C07D]/10 p-5 sm:p-6">
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div className="flex items-start gap-3">
             <CheckCircle2
-              className="mt-0.5 h-6 w-6 shrink-0 text-[#B6E36A]"
+              className="mt-0.5 h-6 w-6 shrink-0 text-[#E2C07D]"
               aria-hidden="true"
             />
             <div>
-              <span className="font-mono text-xs uppercase tracking-wider text-[#B6E36A]">
+              <span className="font-mono text-xs uppercase tracking-wider text-[#E2C07D]">
                 Registration Confirmed
               </span>
-              <h3 className="mt-1 text-xl font-bold text-[#F5F5F5]">
+              <h3 className="mt-1 text-xl font-bold text-[#F4F3EE]">
                 {result?.message || 'Your registration is confirmed.'}
               </h3>
-              <p className="mt-1 text-xs leading-relaxed text-[#D1D5DB]">
+              <p className="mt-1 text-xs leading-relaxed text-[#D4D3CE]">
                 Keep your Registration ID safe for check-in and event updates.
               </p>
             </div>
           </div>
 
-          <span className="rounded border border-[#B6E36A]/40 bg-[#101113] px-3 py-1 font-mono text-xs uppercase text-[#B6E36A]">
+          <span className="rounded border border-[#E2C07D]/40 bg-[#0B0B0D] px-3 py-1 font-mono text-xs uppercase text-[#E2C07D]">
             {registration.registrationStatus || 'confirmed'}
           </span>
         </div>
       </div>
 
       {/* Registration ID & Summary */}
-      <div className="rounded-lg border border-[#2A2E37] bg-[#181A1E] p-5 sm:p-6">
-        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#2A2E37] pb-4">
+      <div className="rounded-lg border border-[#27272E] bg-[#111115] p-5 sm:p-6">
+        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#27272E] pb-4">
           <div>
-            <p className="font-mono text-[11px] uppercase tracking-wider text-[#6B7280]">
+            <p className="font-mono text-[11px] uppercase tracking-wider text-[#9A9AA2]">
               Registration ID
             </p>
-            <p className="mt-1 font-mono text-lg font-bold tracking-wide text-[#B6E36A]">
+            <p className="mt-1 font-mono text-lg font-bold tracking-wide text-[#E2C07D]">
               {registration.registrationId}
             </p>
           </div>
           <button
             type="button"
             onClick={handleCopyId}
-            className="inline-flex items-center gap-1.5 rounded-md border border-[#2A2E37] bg-[#202329] px-3 py-1.5 font-mono text-xs text-[#F5F5F5] transition-colors hover:border-[#373C47]"
+            className="inline-flex items-center gap-1.5 rounded-md border border-[#27272E] bg-[#1A1A20] px-3 py-1.5 font-mono text-xs text-[#F4F3EE] transition-colors hover:border-[#E2C07D]/60"
           >
             {copied ? (
               <>
-                <Check className="h-3.5 w-3.5 text-[#B6E36A]" aria-hidden="true" />
+                <Check className="h-3.5 w-3.5 text-[#E2C07D]" aria-hidden="true" />
                 Copied
               </>
             ) : (
@@ -104,46 +104,46 @@ export default function RegistrationSuccess({ result, onReset }) {
 
         <dl className="mt-4 grid gap-4 text-sm sm:grid-cols-2 lg:grid-cols-3">
           <div>
-            <dt className="font-mono text-[11px] uppercase tracking-wider text-[#6B7280]">
+            <dt className="font-mono text-[11px] uppercase tracking-wider text-[#9A9AA2]">
               Registration Type
             </dt>
-            <dd className="mt-1 font-medium capitalize text-[#F5F5F5]">
+            <dd className="mt-1 font-medium capitalize text-[#F4F3EE]">
               {registration.registrationType} ({registration.membersCount || 1}{' '}
               {(registration.membersCount || 1) === 1 ? 'Member' : 'Members'})
             </dd>
           </div>
           <div>
-            <dt className="font-mono text-[11px] uppercase tracking-wider text-[#6B7280]">
+            <dt className="font-mono text-[11px] uppercase tracking-wider text-[#9A9AA2]">
               Team Name
             </dt>
-            <dd className="mt-1 break-words font-medium text-[#F5F5F5]">
+            <dd className="mt-1 break-words font-medium text-[#F4F3EE]">
               {registration.teamName}
             </dd>
           </div>
           <div>
-            <dt className="font-mono text-[11px] uppercase tracking-wider text-[#6B7280]">
+            <dt className="font-mono text-[11px] uppercase tracking-wider text-[#9A9AA2]">
               Team Leader
             </dt>
-            <dd className="mt-1 font-medium text-[#F5F5F5]">
+            <dd className="mt-1 font-medium text-[#F4F3EE]">
               {leader.fullName} ({leader.studentNumber})
             </dd>
           </div>
         </dl>
 
-        <div className="mt-5 flex items-start gap-2.5 rounded-md border border-[#2A2E37] bg-[#101113] p-3.5 text-xs text-[#D1D5DB]">
-          <Mail className="mt-0.5 h-4 w-4 shrink-0 text-[#B6E36A]" aria-hidden="true" />
+        <div className="mt-5 flex items-start gap-2.5 rounded-md border border-[#27272E] bg-[#0B0B0D] p-3.5 text-xs text-[#D4D3CE]">
+          <Mail className="mt-0.5 h-4 w-4 shrink-0 text-[#E2C07D]" aria-hidden="true" />
           <div className="space-y-1">
             {typeof confirmationEmailSent === 'boolean' && (
-              <p className="font-medium text-[#F5F5F5]">
+              <p className="font-medium text-[#F4F3EE]">
                 Confirmation Email Status:{' '}
-                <span className={confirmationEmailSent ? 'text-[#B6E36A]' : 'text-amber-300'}>
+                <span className={confirmationEmailSent ? 'text-[#E2C07D]' : 'text-amber-300'}>
                   {confirmationEmailSent
                     ? `Dispatched to ${leader.collegeEmail || 'Team Leader'}`
                     : 'Pending / Deferred — use your Registration ID above as proof.'}
                 </span>
               </p>
             )}
-            <p className="text-[#9CA3AF]">
+            <p className="text-[#9A9AA2]">
               {isTeam
                 ? 'Note: Only the Team Leader receives the official confirmation email. Please share the Registration ID with your teammate.'
                 : 'Your confirmation email has been directed to your verified AKGEC college email.'}
@@ -153,11 +153,11 @@ export default function RegistrationSuccess({ result, onReset }) {
       </div>
 
       {/* Optional Receipt Retrieval */}
-      <div className="rounded-lg border border-[#2A2E37] bg-[#181A1E] p-5">
+      <div className="rounded-lg border border-[#27272E] bg-[#111115] p-5">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <h4 className="text-sm font-semibold text-[#F5F5F5]">Official Receipt Verification</h4>
-            <p className="mt-0.5 text-xs text-[#9CA3AF]">
+            <h4 className="text-sm font-semibold text-[#F4F3EE]">Official Receipt Verification</h4>
+            <p className="mt-0.5 text-xs text-[#9A9AA2]">
               Retrieve your live persisted record directly from the registration server.
             </p>
           </div>
@@ -183,12 +183,12 @@ export default function RegistrationSuccess({ result, onReset }) {
         )}
 
         {receiptData && (
-          <div className="mt-4 space-y-3 border-t border-[#2A2E37] pt-4">
+          <div className="mt-4 space-y-3 border-t border-[#27272E] pt-4">
             <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
-              <span className="font-mono text-[#9CA3AF]">
-                Receipt ID: <strong className="text-[#F5F5F5]">{receiptData.registrationId}</strong>
+              <span className="font-mono text-[#9A9AA2]">
+                Receipt ID: <strong className="text-[#F4F3EE]">{receiptData.registrationId}</strong>
               </span>
-              <span className="font-mono text-[#B6E36A]">
+              <span className="font-mono text-[#E2C07D]">
                 Status: {receiptData.registrationStatus}
               </span>
             </div>
@@ -197,19 +197,19 @@ export default function RegistrationSuccess({ result, onReset }) {
                 {receiptData.members.map((member, idx) => (
                   <div
                     key={`${member.studentNumber}-${idx}`}
-                    className="rounded border border-[#2A2E37] bg-[#101113] p-3 text-xs"
+                    className="rounded border border-[#27272E] bg-[#0B0B0D] p-3 text-xs"
                   >
-                    <p className="font-semibold text-[#F5F5F5]">
+                    <p className="font-semibold text-[#F4F3EE]">
                       {member.fullName}{' '}
-                      <span className="font-mono text-[11px] text-[#B6E36A]">
+                      <span className="font-mono text-[11px] text-[#E2C07D]">
                         ({member.isLeader ? 'Leader' : 'Teammate'})
                       </span>
                     </p>
-                    <p className="mt-1 font-mono text-[#9CA3AF]">{member.studentNumber}</p>
-                    <p className="mt-0.5 break-all font-mono text-[#9CA3AF]">
+                    <p className="mt-1 font-mono text-[#9A9AA2]">{member.studentNumber}</p>
+                    <p className="mt-0.5 break-all font-mono text-[#9A9AA2]">
                       {member.collegeEmail}
                     </p>
-                    <p className="mt-0.5 text-[#9CA3AF]">
+                    <p className="mt-0.5 text-[#9A9AA2]">
                       {member.branch} · {member.residence}
                     </p>
                   </div>
@@ -220,7 +220,7 @@ export default function RegistrationSuccess({ result, onReset }) {
         )}
       </div>
 
-      <div className="flex justify-end border-t border-[#2A2E37] pt-4">
+      <div className="flex justify-end border-t border-[#27272E] pt-4">
         <LoadingButton type="button" variant="ghost" onClick={onReset}>
           Start Another Registration
         </LoadingButton>
