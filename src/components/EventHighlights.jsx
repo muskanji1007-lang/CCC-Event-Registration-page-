@@ -1,46 +1,85 @@
 import React from 'react';
+import { motion } from 'framer-motion';
+import { ArrowLeft, ArrowRight } from 'lucide-react';
 import { EVENT_CONFIG } from '../config/eventConfig';
 
-export default function EventHighlights() {
+export default function EventHighlights({ onBackHome, onOpenRegister }) {
   return (
-    <section id="highlights" className="border-b border-[#2A2E37] bg-[#101113]">
-      <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-20 lg:px-8">
-        <div className="flex flex-col justify-between gap-4 border-b border-[#2A2E37] pb-6 sm:flex-row sm:items-end">
+    <motion.section
+      initial={{ opacity: 0, y: 14 }}
+      animate={{ opacity: 1, y: 0 }}
+      exit={{ opacity: 0, y: -10 }}
+      transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
+      className="mx-auto w-full max-w-6xl px-4 py-8 sm:px-6 sm:py-10 lg:px-8"
+    >
+      <div className="mb-4 flex items-center justify-between">
+        <button
+          type="button"
+          onClick={onBackHome}
+          className="inline-flex items-center gap-1.5 font-mono text-xs text-[#94A3B8] transition-colors hover:text-[#38BDF8]"
+        >
+          <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
+          <span>Back to Home</span>
+        </button>
+      </div>
+
+      <div className="rounded-xl border border-[#263449] bg-[#151F30] p-6 sm:p-8 lg:p-10">
+        <div className="flex flex-col justify-between gap-4 border-b border-[#263449] pb-6 sm:flex-row sm:items-end">
           <div>
-            <p className="font-mono text-xs uppercase tracking-widest text-[#B6E36A]">
+            <p className="font-mono text-xs uppercase tracking-widest text-[#38BDF8]">
               Event Highlights &amp; Information
             </p>
-            <h2 className="mt-2 text-2xl font-bold tracking-tight text-[#F5F5F5] sm:text-3xl">
+            <h2 className="mt-2 text-2xl font-bold tracking-tight text-[#F1F5F9] sm:text-3xl">
               Key Details at a Glance
             </h2>
           </div>
-          <p className="max-w-md text-xs leading-relaxed text-[#9CA3AF] sm:text-sm">
+          <p className="max-w-md text-xs leading-relaxed text-[#94A3B8] sm:text-sm">
             Final schedule and venue slots marked TBA will be updated once announced by{' '}
             {EVENT_CONFIG.societyShort}, {EVENT_CONFIG.collegeShort}.
           </p>
         </div>
 
-        <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {EVENT_CONFIG.highlights.map((item) => (
-            <div
+        <div className="mt-7 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {EVENT_CONFIG.highlights.map((item, idx) => (
+            <motion.div
               key={item.label}
-              className="flex flex-col justify-between rounded-lg border border-[#2A2E37] bg-[#1C1F24] p-6 transition-colors hover:border-[#373C47]"
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.25, delay: 0.05 + idx * 0.05 }}
+              whileHover={{ y: -3, borderColor: 'rgba(56, 189, 248, 0.45)' }}
+              className="flex flex-col justify-between rounded-lg border border-[#263449] bg-[#101827] p-6 transition-colors"
             >
               <div>
-                <p className="font-mono text-xs uppercase tracking-wider text-[#6B7280]">
+                <p className="font-mono text-xs uppercase tracking-wider text-[#A5F3FC]">
                   {item.label}
                 </p>
-                <p className="mt-2 text-xl font-semibold tracking-tight text-[#F5F5F5]">
+                <p className="mt-2 text-xl font-semibold tracking-tight text-[#F1F5F9]">
                   {item.value}
                 </p>
               </div>
-              <p className="mt-4 border-t border-[#2A2E37] pt-3 text-xs text-[#9CA3AF]">
+              <p className="mt-4 border-t border-[#263449] pt-3 text-xs text-[#94A3B8]">
                 {item.note}
               </p>
-            </div>
+            </motion.div>
           ))}
         </div>
+
+        <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-[#263449] pt-6">
+          <p className="text-xs text-[#94A3B8]">
+            Ready to participate Solo or as a 2-member Team?
+          </p>
+          <motion.button
+            type="button"
+            whileHover={{ y: -1 }}
+            whileTap={{ scale: 0.98 }}
+            onClick={onOpenRegister}
+            className="inline-flex items-center gap-2 rounded-md border border-[#38BDF8] bg-[#38BDF8] px-5 py-2.5 text-sm font-semibold text-[#0B1220] transition-colors hover:bg-[#7DD3FC]"
+          >
+            <span>Register Now</span>
+            <ArrowRight className="h-4 w-4" aria-hidden="true" />
+          </motion.button>
+        </div>
       </div>
-    </section>
+    </motion.section>
   );
 }
