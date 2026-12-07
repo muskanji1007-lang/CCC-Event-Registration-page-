@@ -5,30 +5,30 @@
 @layer base {
   html {
     font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
-    background-color: #101113;
-    color: #F5F5F5;
+    background-color: #0B1220;
+    color: #F1F5F9;
   }
 
-  /* Subtle dark scrollbar */
+  /* Subtle dark navy scrollbar */
   ::-webkit-scrollbar {
     width: 8px;
     height: 8px;
   }
   ::-webkit-scrollbar-track {
-    background: #101113;
+    background: #0B1220;
   }
   ::-webkit-scrollbar-thumb {
-    background: #2A2E37;
+    background: #263449;
     border-radius: 4px;
   }
   ::-webkit-scrollbar-thumb:hover {
-    background: #373C47;
+    background: #334766;
   }
 }
 
 .editorial-grid-bg {
   background-image:
-    linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+    linear-gradient(to right, rgba(56, 189, 248, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(56, 189, 248, 0.035) 1px, transparent 1px);
   background-size: 64px 64px;
 }
