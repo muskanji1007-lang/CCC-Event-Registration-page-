@@ -27,7 +27,9 @@ A responsive, modern React + Vite frontend for **Cloud Computing Cell (CCC), AKG
 ## 1. Overview & Highlights
 
 This repository contains the **frontend web application** for CCC's upcoming campus event for **1st-year (2026 batch)** students:
-- **Clean Editorial Aesthetic**: Deep charcoal surfaces paired with crisp typography and subtle lime-green highlights, free from heavy neon glows or cluttered animations.
+- **Clean Editorial Aesthetic**: Matte obsidian surfaces paired with crisp typography and warm champagne-gold highlights, free from generic AI purple/blue neon gradients.
+- **Animated CCC Backdrop**: Subtle rotating orbital rings and breathing official CCC triple-C emblem behind the registration portal.
+- **macOS-Style Registration Window**: Clicking Register opens the Registration Desk with smooth spring-zoom open/close window controls (`Esc`, close, and minimize).
 - **Responsive Across Devices**: Designed for mobile (`390px+`), tablet, and desktop (`1280px+`) viewports with zero horizontal overflow.
 - **Official CCC Branding**: Official triple-C Cloud Computing Cell emblem in the navbar, footer, and browser favicon.
 - **Single-File Content Config**: All unfinalized placeholders (event name, date, venue, coordinators, social links) live in `src/config/eventConfig.js`.
@@ -51,13 +53,13 @@ This repository contains the **frontend web application** for CCC's upcoming cam
 
 | Role | Color | Usage |
 |------|-------|-------|
-| Main Background | `#101113` | Primary page canvas and form inputs |
-| Secondary Surface | `#181A1E` | Alternating section bands, brief card, inner form groups |
-| Elevated Cards | `#1C1F24` / `#202329` | Highlight cards, main registration card, secondary buttons |
-| Borders | `#2A2E37` / `#373C47` | Subtle hairline card dividers and input outlines |
-| Primary Text | `#F5F5F5` | Headings, values, active form labels |
-| Muted Text | `#9CA3AF` / `#6B7280` | Body copy, helper hints, metadata labels |
-| Accent | `#B6E36A` (hover `#C5EC82`) | Primary CTAs, active step pills, verified badges, focus states |
+| Main Background | `#0B0B0D` | Primary page canvas and form inputs |
+| Secondary Surface | `#111115` / `#141418` | Navbar, window titlebar, main framed containers |
+| Elevated Cards | `#1A1A20` | Quick-fact tiles, secondary buttons, badges |
+| Borders | `#27272E` / `#363640` | Subtle hairline dividers and input outlines |
+| Primary Text | `#F4F3EE` | Headings, values, active form labels |
+| Muted Text | `#9A9AA2` / `#6E6E77` | Body copy, helper hints, metadata labels |
+| Primary Accent | `#E2C07D` (hover `#EDD29C`) | Primary CTAs, active nav tab, progress bar, focus borders |
 
 ---
 
@@ -137,18 +139,20 @@ ccc-event-registration/
     │   ├── formStyles.js                   # Shared input styling helper
     │   └── validation.js                   # Form field validation helpers
     └── components/
-        ├── AboutSection.jsx                # Editorial event overview section
+        ├── AboutSection.jsx                # Editorial event overview view
+        ├── CccBackdrop.jsx                 # Subtle animated CCC orbital watermark backdrop
         ├── CccLogo.jsx                     # Reusable CCC monogram logo component
-        ├── EventHighlights.jsx             # 6-card event details grid
+        ├── EventHighlights.jsx             # Event details grid view
         ├── Footer.jsx                      # Footer with CCC identity, contacts & socials
         ├── FormField.jsx                   # Accessible label & validation message wrapper
-        ├── HeroSection.jsx                 # Hero headline, CTAs, and Event Brief panel
+        ├── HeroSection.jsx                 # Compact event cover & 4 quick-fact cards
         ├── LoadingButton.jsx               # Button with variants & loading spinner
-        ├── Navbar.jsx                      # Sticky header & mobile navigation drawer
+        ├── Navbar.jsx                      # Sticky header, view tabs & mobile drawer
         ├── OtpVerification.jsx             # Turnstile + 6-digit OTP verification cards
         ├── ParticipantForm.jsx             # Reusable participant form fields
+        ├── ReceiptLookupModal.jsx          # macOS-style receipt lookup modal
         ├── RegistrationReview.jsx          # Pre-submission review summary
-        ├── RegistrationSection.jsx         # 4-step registration controller & receipt lookup
+        ├── RegistrationSection.jsx         # macOS-style Registration Desk window (4 steps)
         ├── RegistrationSuccess.jsx         # Confirmed registration card & ID copy
         ├── RegistrationTypeSelector.jsx    # Solo vs Team radio selector
         └── TurnstileWidget.jsx             # Cloudflare Turnstile explicit widget wrapper
