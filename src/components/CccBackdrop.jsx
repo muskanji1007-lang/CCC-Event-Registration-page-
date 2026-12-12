@@ -203,6 +203,9 @@ export default function CccBackdrop() {
         <motion.img
           src="/ccc-logo.png"
           alt=""
+          width="400"
+          height="400"
+          decoding="async"
           draggable="false"
           animate={{
             scale: [1, 1.05, 1],
