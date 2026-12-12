@@ -6,6 +6,22 @@ import React, {
   useState,
 } from 'react';
 
+const TURNSTILE_SCRIPT_ID = 'cf-turnstile-script';
+const TURNSTILE_SCRIPT_SRC =
+  'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
+
+function ensureTurnstileScript() {
+  if (typeof document === 'undefined' || window.turnstile) return;
+  if (document.getElementById(TURNSTILE_SCRIPT_ID)) return;
+
+  const script = document.createElement('script');
+  script.id = TURNSTILE_SCRIPT_ID;
+  script.src = TURNSTILE_SCRIPT_SRC;
+  script.async = true;
+  script.defer = true;
+  document.head.appendChild(script);
+}
+
 const TurnstileWidget = forwardRef(function TurnstileWidget(
   { onVerify, onExpire, onError },
   ref
@@ -40,6 +56,8 @@ const TurnstileWidget = forwardRef(function TurnstileWidget(
     let pollTimer = null;
     let attempts = 0;
     const MAX_ATTEMPTS = 80; // 8 seconds max wait for script
+
+    ensureTurnstileScript();
 
     const renderWidget = () => {
       if (window.turnstile && containerRef.current && widgetIdRef.current === null) {
