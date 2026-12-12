@@ -175,7 +175,7 @@ export default function HeroSection({ onOpenRegister, onOpenHighlights }) {
                     transition={{ duration: 0.25, delay: 0.2 + idx * 0.05 }}
                     className="flex items-center justify-between gap-4 py-2.5"
                   >
-                    <dt className="font-mono text-[11px] uppercase tracking-wider text-[#6E6E77]">
+                    <dt className="font-mono text-[11px] uppercase tracking-wider text-[#9A9AA2]">
                       {row.key}
                     </dt>
                     <dd
