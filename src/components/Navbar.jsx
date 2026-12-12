@@ -36,7 +36,7 @@ export default function Navbar({ activeView, onNavigate, onOpenReceipt }) {
               <span className="text-sm font-semibold tracking-tight text-[#F4F3EE]">
                 {EVENT_CONFIG.societyShort}
               </span>
-              <span className="text-xs text-[#6E6E77]">|</span>
+              <span className="text-xs text-[#9A9AA2]">|</span>
               <span className="font-mono text-xs uppercase tracking-widest text-[#E2C07D]">
                 {EVENT_CONFIG.collegeShort}
               </span>
