@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://ccc-event-registration-page.vercel.app/sitemap.xml
